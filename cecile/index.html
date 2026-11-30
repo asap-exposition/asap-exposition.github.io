@@ -225,7 +225,7 @@ function updateGif(serviceId, departure) {
             const isNight = document.body.classList.contains("night");
 
             newSrc = isNight
-                ? `busnight${state}.gif`
+                ? `busnuit${state}.gif`
                 : `bus${state}.gif`;
 
         } else {
@@ -329,6 +329,23 @@ function updateGif(serviceId, departure) {
         
 let refreshInterval = null;
 
+function updateDayNight() {
+
+    const hour = Number(
+        new Intl.DateTimeFormat("fr-FR", {
+            hour: "2-digit",
+            hourCycle: "h23",
+            timeZone: "Europe/Paris"
+        }).format(new Date())
+    );
+
+    if (hour >= 20 || hour < 7) {
+        document.body.classList.add("night");
+    } else {
+        document.body.classList.remove("night");
+    }
+  }
+
 function startUpdates() {
     // Ne rien faire si l'onglet est masqué
     if (document.hidden) return;
@@ -365,26 +382,8 @@ if (!document.hidden) {
 updateClock();
 setInterval(updateClock, 1000);
 
-
-  function updateDayNight() {
-
-    const hour = Number(
-        new Intl.DateTimeFormat("fr-FR", {
-            hour: "2-digit",
-            hourCycle: "h23",
-            timeZone: "Europe/Paris"
-        }).format(new Date())
-    );
-
-    if (hour >= 20 || hour < 7) {
-        document.body.classList.add("night");
-    } else {
-        document.body.classList.remove("night");
-    }
-  }
-
-  updateDayNight();
-  setInterval(updateDayNight, 60000);
+updateDayNight();
+setInterval(updateDayNight, 60000);
 
   </script>
 </html>
