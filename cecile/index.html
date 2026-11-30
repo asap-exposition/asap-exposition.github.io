@@ -339,12 +339,16 @@ function updateDayNight() {
         }).format(new Date())
     );
 
-    if (hour >= 20 || hour < 7) {
-        document.body.classList.add("night");
-    } else {
-        document.body.classList.remove("night");
+    const isNight = hour >= 20 || hour < 7;
+    const wasNight = document.body.classList.contains("night");
+
+    document.body.classList.toggle("night", isNight);
+
+    // Si le mode vient de changer, actualiser les GIFs
+    if (isNight !== wasNight) {
+        updateTimetables();
     }
-  }
+}
 
 function startUpdates() {
     // Ne rien faire si l'onglet est masqué
