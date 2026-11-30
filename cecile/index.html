@@ -331,24 +331,30 @@ let refreshInterval = null;
 
 function updateDayNight() {
 
+    const parts = new Intl.DateTimeFormat("fr-FR", {
+        timeZone: "Europe/Paris",
+        hour: "2-digit",
+        hourCycle: "h23"
+    }).formatToParts(new Date());
+
     const hour = Number(
-        new Intl.DateTimeFormat("fr-FR", {
-            hour: "2-digit",
-            hourCycle: "h23",
-            timeZone: "Europe/Paris"
-        }).format(new Date())
+        parts.find(part => part.type === "hour").value
     );
 
     const isNight = hour >= 20 || hour < 7;
-    const wasNight = document.body.classList.contains("night");
 
     document.body.classList.toggle("night", isNight);
 
-    // Si le mode vient de changer, actualiser les GIFs
-    if (isNight !== wasNight) {
-        updateTimetables();
-    }
+    console.log(
+        "Heure :", hour,
+        "| Mode nuit :", isNight,
+        "| Classe body :", document.body.className
+    );
 }
+
+// Initialisation du mode jour/nuit
+updateDayNight();
+setInterval(updateDayNight, 60000);
 
 function startUpdates() {
     // Ne rien faire si l'onglet est masqué
@@ -385,9 +391,6 @@ if (!document.hidden) {
 
 updateClock();
 setInterval(updateClock, 1000);
-
-updateDayNight();
-setInterval(updateDayNight, 60000);
 
   </script>
 </html>
